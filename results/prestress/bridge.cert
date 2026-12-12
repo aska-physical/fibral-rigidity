@@ -1,0 +1,34 @@
+stress-v1 2 5 8 0
+points
+0 0
+2 0
+0 2
+2 2
+1 0
+edges
+0 1 0 0 -2
+0 2 0 0 -1
+0 3 0 0 1
+1 2 0 0 1
+1 3 0 0 -1
+2 3 0 0 -1
+0 4 0 0 2
+1 4 0 0 2
+dimensions 6 3 1 2
+omega
+0 2 1 -1 -2
+2 0 -1 1 -2
+1 -1 -1 1 0
+-1 1 1 -1 0
+-2 -2 0 0 4
+modes
+0 -1/4 0 -1/4 0 -1/4 0 -1/4 0 1
+form
+25/4
+transform
+1
+pivots 25/4
+inertia 1 0 0
+witness none
+checker none
+end

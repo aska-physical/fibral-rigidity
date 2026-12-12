@@ -48,6 +48,23 @@ Fiber properties are loaded from [`data/carbon_fibers.json`](data/carbon_fibers.
 
 ---
 
+## Exact prestress and alternating modes
+
+**MODEL / CHECKER.** The [exact bar-framework study](docs/PRESTRESS.md) checks
+equilibrium, the complete mechanism space, stress inertia and second-order
+accelerations over the rationals. A fully braced planar cell passes a
+prestress test that fails on its two-cell parity quotient. In a four-cell
+$F_3(3/5)$ model with fixed cross stress $-2$, the layer-localized checkerboard
+has positive energy for tie stress $w>1/5$. The full mechanism space requires
+$w>1/2$. These thresholds apply to the stated fixed periods and signed bars.
+
+Run `python3 -I -B stress_cert.py` to reproduce the [certificates](results/prestress/).
+The [standalone C verifier](c/stress_cert_verify.c) independently checks
+the algebra. The [distance-realization comparison](docs/RIGID_REALIZATIONS_BRIDGE.md)
+explains the scope of the local rigidity conclusion.
+
+---
+
 ## Repository Layout & Reproduction
 
 - [`PROOF.md`](PROOF.md) — Full mathematical derivations, scope boundaries, and prior-art citations.
