@@ -1,0 +1,32 @@
+name: Double-bridge trusses
+on:
+  pull_request:
+    paths:
+      - 'studies/double-bridge-bloch-homogenization/**'
+      - '.github/workflows/double-bridge.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the study and existing certificates
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          python3 -m pip install numpy==2.2.6 sympy==1.14.0
+          studies/double-bridge-bloch-homogenization/check.sh
+          python3 -I -B verify.py
+          python3 -I -B -m unittest discover -s tests
+          cd studies/prestress-bracing-audit
+          python3 -I -B prestress_localization_audit.py --check prestress_localization_certificate.json
+          python3 -I -B test_prestress_localization_r5.py
