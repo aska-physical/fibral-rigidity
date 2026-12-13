@@ -1,0 +1,75 @@
+{
+  "schema": "fibral-rigidity.bone-scaffold-window.inputs.v1",
+  "note": "Every number is a decimal string, parsed to an exact Fraction. Values are copied as printed in the named source. Nothing here is a measurement made by this study.",
+  "solids": {
+    "ABS_M30i": {
+      "E_MPa": "2400",
+      "meaning": "Stratasys typical tensile modulus, ASTM D638, Type 1, 0.125 in, 0.2 in/min (XY build, flat)",
+      "source": "Stratasys ABS-M30i material data sheet mds_fdm_absm30i_0621a.pdf, 2 pages, table row 'Tensile Modulus (Type 1, 0.125 in, 0.2 in/min) ASTM D638', printed '2,400 MPa (350,000 psi)'. Same value printed on a one-page 3DP specification sheet (fictiv.com copy) as 'Elastic Modulus (MPa) 2400 MPa'.",
+      "url": "https://www.stratasys.com/siteassets/materials/materials-catalog/fdm-materials/abs-m30i/mds_fdm_absm30i_0621a.pdf",
+      "file_sha256_as_read": "50e4c3608385fda785e7e86807d7f7e1e8e38e48b024ad3f79882306ceb1c758",
+      "caveat": "Data sheet says typical values, not for design. Printed scaffold solid in the published group's papers was FDM ABS on a CubePro; its own solid modulus was not reported."
+    },
+    "MED610_low": {
+      "E_MPa": "2000",
+      "meaning": "Lower end of the Stratasys printed range for Modulus of Elasticity, ASTM D-638-04",
+      "source": "Stratasys Biocompatible Clear MED610 material data sheet mds_pj_med610_0524a.pdf, 2 pages, row 'Modulus of Elasticity D-638-04', printed '2,000 - 3,000 MPa (290.1 - 435.1 ksi)'.",
+      "url": "https://www.stratasys.com/siteassets/materials/materials-catalog/polyjet-materials/med610/mds_pj_med610_0524a.pdf",
+      "file_sha256_as_read": "e3f475bbdcbf76ef144a15437d48183fede7f12aea557a22ff14235f278ceea4",
+      "caveat": "The sheet gives a range, so both ends are run as separate solids."
+    },
+    "MED610_high": {
+      "E_MPa": "3000",
+      "meaning": "Upper end of the same printed range",
+      "source": "Same row of the same data sheet as MED610_low.",
+      "url": "https://www.stratasys.com/siteassets/materials/materials-catalog/polyjet-materials/med610/mds_pj_med610_0524a.pdf",
+      "file_sha256_as_read": "e3f475bbdcbf76ef144a15437d48183fede7f12aea557a22ff14235f278ceea4",
+      "caveat": "As above."
+    },
+    "Ti_6Al_4V": {
+      "E_MPa": "113800",
+      "meaning": "Ti-6Al-4V Young's modulus as stored in fibral-rigidity (Es_GPa 113.8)",
+      "source": "fibral-rigidity data/carbon_fibers.json, entry id Ti_6Al_4V, field Es_GPa = 113.8. The primary datasheet behind that entry was not read by this study.",
+      "url": "repo file data/carbon_fibers.json",
+      "file_sha256_as_read": "a1d6346588061781b951d869928012841c30ace1181fb12e6772167e2d2ecbdf",
+      "caveat": "Wrought value; laser-melted lattices have their own effective solid modulus."
+    }
+  },
+  "bands": {
+    "trabecular_human_apparent": {
+      "lo_MPa": "10",
+      "hi_MPa": "3000",
+      "source": "Morgan EF, Unnikrishnan GU, Hussein AI. Bone mechanical properties in healthy and diseased states. Annu Rev Biomed Eng 2018;20:119-143, doi 10.1146/annurev-bioeng-062117-121139. Author manuscript (open.bu.edu copy of PMC version), Section 2.2.2, manuscript page 7: 'Typically, the modulus of human trabecular bone ranges between 10 and 3,000 MPa'.",
+      "caveat": "A very wide typical range pooled over sites, ages and densities, not one site's mean."
+    },
+    "cortical_human_femoral_longitudinal": {
+      "lo_MPa": "14000",
+      "hi_MPa": "21800",
+      "source": "Same review, Table 1 (manuscript page 30), human femoral cortical bone, longitudinal direction, Elastic modulus (MPa) printed '17,900 +/- 3,900' (reference b) and '18,160 +/- 1,880' (reference c). Band here is the first entry as mean minus and plus one SD: 17900-3900 and 17900+3900.",
+      "caveat": "Mean plus or minus one SD of a measured sample, not a population range. Transverse modulus in the same table is lower (10,100 +/- 2,400 and others) and is not used."
+    }
+  },
+  "lattice": {
+    "c_iso_F3plus": "0.12805",
+    "c_iso_F3plus_cert_9dp": "0.128051509",
+    "source": "fibral-rigidity README.md line 25 and PROOF.md line 73: E_iso = 0.12805 rho E_s (PROOF prints 0.128052); results/certificate.json isotropic_braced_point.E_iso_over_rhoE1 = 0.128051509. The coefficient is a numerical value found by bisection in verify.py, not a closed form. The stated decimal is used here as an exact rational and labelled an approximation."
+  },
+  "foam": {
+    "C": "1",
+    "source": "Gibson LJ, Ashby MF. Cellular Solids: Structure and Properties, 2nd ed. Cambridge University Press 1997: open-cell foam Young's modulus E/Es = C rho^2 with C close to 1. Taken from the task brief; the book text was not re-read by this study."
+  },
+  "regime": {
+    "rho_max_thin_strut": "0.10",
+    "source": "fibral-rigidity README.md, Open Research Tracks item 1: joint-collar overlap must be corrected above rho = 0.10."
+  },
+  "h2": {
+    "paper": "Helguero CG, Mustahsan VM, et al. J Orthop Surg Res 2017;12(1):195, doi 10.1186/s13018-017-0700-2 (PMC5741919), Table 4, trabecular scaffolds compressed along axis 2, E_C in MPa",
+    "E_C_unseeded_MPa": "169.46",
+    "E_C_cells_G6P_AA_CRFP_MPa": "860.02",
+    "porosity_in_JOSR2017": "not stated",
+    "bioeng2021_design_porosity": "0.5",
+    "bioeng2021_note": "Bioengineering 2021;8(12):199, doi 10.3390/bioengineering8120199: cylinders with design porosity 50 percent, strength-only text results, no significant change in stiffness or modulus stated in the text (values in figures only). Used only as context for a plausible porosity.",
+    "later_studies": "Bioengineering 2021 (n=10) and J Clin Transl Res 2023, doi 10.18053/jctres.09.202306.23-00097 (n=7) report no significant modulus change. JCTR 2023 was read from journal web pages, not verbatim.",
+    "data_file": "vamiq-convergence/data/scaffolds.json, extracted 2026-12-13"
+  }
+}
