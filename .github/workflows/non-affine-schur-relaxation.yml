@@ -1,0 +1,27 @@
+name: Non-affine Schur relaxation
+on:
+  pull_request:
+    paths:
+      - 'studies/non-affine-schur-relaxation/**'
+      - '.github/workflows/non-affine-schur-relaxation.yml'
+  push:
+    paths:
+      - 'studies/non-affine-schur-relaxation/**'
+      - '.github/workflows/non-affine-schur-relaxation.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studies/non-affine-schur-relaxation
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify checksums
+        run: sha256sum -c SHA256SUMS
+      - name: Run identities, optimized mutations and five-way byte parity
+        run: |
+          python3 -I -B test_schur_relaxation.py
+          python3 -I -O -B test_schur_relaxation.py
+          python3 -I -B -W error test_schur_relaxation.py
